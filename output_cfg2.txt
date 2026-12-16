@@ -1,0 +1,31 @@
+LEARNING_RATE = 1e-4
+Z_DIM = 64
+LABEL_SMOOTHING = 1.0
+D_UPDATES = 2
+BATCH_SIZE = 32
+CGAN_EMBED_SIZE = 32
+
+[+] Dispositivo de execução selecionado: cpu
+[+] Baixando/Carregando a base de dados Fashion-MNIST...
+
+[=== Treinando GAN Padrão ===]
+Época [01/20] | Perda D: 0.4371 | Perda G: 1.5122
+Época [05/20] | Perda D: 0.5700 | Perda G: 1.0997
+Época [10/20] | Perda D: 0.6197 | Perda G: 0.9113
+Época [15/20] | Perda D: 0.6394 | Perda G: 0.8516
+Época [20/20] | Perda D: 0.6472 | Perda G: 0.8281
+
+[=== Treinando cGAN Condicional ===]
+Época [01/20] | Perda D: 0.4346 | Perda G: 1.5676
+Época [05/20] | Perda D: 0.5963 | Perda G: 1.0097
+Época [10/20] | Perda D: 0.6434 | Perda G: 0.8522
+Época [15/20] | Perda D: 0.6597 | Perda G: 0.7970
+Época [20/20] | Perda D: 0.6685 | Perda G: 0.7713
+
+[=== Avaliando Data Augmentation com a cGAN ===]
+Treinando CNN com 10% de dados reais...
+ -> Acurácia (10% Reais): 88.07%
+Treinando CNN com 10% de dados reais + Sintéticos cGAN...
+ -> Acurácia (10% Reais + Sintéticos cGAN): 86.55%
+Treinando CNN com 100% de dados reais (Benchmark)...
+ -> Acurácia (100% Reais - Benchmark): 92.06%
